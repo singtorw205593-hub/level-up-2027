@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LEVEL UP 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LEVEL UP 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#121722;--panel2:#171e2b;--line:#252e3d;--muted:#8994a6;--text:#f3f6fb;--accent:#b9f27c;--blue:#8bb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#263348 0,transparent 42%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.app{max-width:720px;margin:auto;padding:22px 17px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:12px;letter-spacing:3px;color:var(--accent);font-weight:800}.year{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(135deg,#1a2532,#111722 70%);border:1px solid #2b3747;border-radius:22px;padding:20px;margin:18px 0}.herohead{display:flex;justify-content:space-between;gap:10px;align-items:start}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.5px}.big{font-size:37px;font-weight:800;margin-top:5px}.big small{font-size:14px;color:var(--muted);font-weight:500}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p),#303a49 0);position:relative}.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#17202b}.ring b{position:relative;font-size:17px}.bar{height:7px;border-radius:8px;background:#2a3442;overflow:hidden;margin-top:14px}.bar span{display:block;height:100%;background:var(--accent);width:0;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 22px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted);font-size:11px}.section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 11px}.section h2{font-size:17px;margin:0}.section span{font-size:11px;color:var(--muted)}.goals{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.goal{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;min-height:100px}.goal .emoji{font-size:20px}.goal b{display:block;margin:7px 0 3px}.goal small{color:var(--muted);font-size:11px}.goal .bar{margin-top:10px;height:4px}.tasks{display:grid;gap:8px}.task{display:flex;gap:11px;align-items:center;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.task input{width:21px;height:21px;accent-color:var(--accent);flex-shrink:0}.task label{flex:1}.task b{display:block;font-size:13px}.task small{color:var(--muted);font-size:11px}.task.done{opacity:.55}.task.done b{text-decoration:line-through}.pill{font-size:10px;color:var(--blue);border:1px solid #34455f;border-radius:99px;padding:4px 7px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 13px;border-radius:11px;font-weight:650;font-size:12px}button.primary{background:var(--accent);color:#11170c;border-color:var(--accent)}button:active{transform:scale(.98)}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}input[type=number],input[type=time],textarea{width:100%;background:#0d121a;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px;font:inherit}textarea{min-height:76px;resize:vertical}.tabs{position:fixed;bottom:0;left:0;right:0;background:#0c1018ed;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);z-index:5}.tabs button{flex:1;max-width:150px;border:0;background:transparent;color:var(--muted);padding:9px 3px}.tabs button.active{color:var(--accent)}.page{display:none}.page.active{display:block}.note{font-size:11px;color:var(--muted);line-height:1.5}.history{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:6px;background:#202a38;display:grid;place-items:center;font-size:9px;color:#8290a3}.day.hit{background:#557a3c;color:white}.day.today{outline:2px solid var(--accent)}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:85px;background:#202a38;border:1px solid #405069;padding:11px 15px;border-radius:12px;font-size:12px;display:none;z-index:10;white-space:nowrap}
+
+.level-card{background:linear-gradient(135deg,#202b3a,#101722);border:1px solid #40516a;border-radius:19px;padding:16px;margin:12px 0}
+.level-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.level-badge{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#d5ff9b,#7ea94b);color:#14200b;display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 6px 22px #a5df6b33}
+.level-name{font-size:18px;font-weight:800}.xp{font-size:12px;color:var(--accent);font-weight:700}
+.xpbar{height:10px;background:#303c4c;border-radius:20px;overflow:hidden;margin:13px 0 7px}.xpbar span{display:block;height:100%;background:linear-gradient(90deg,#8fce58,#d6ff9d);width:0;transition:width .3s}
+.level-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.reward{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px;text-align:center}.reward strong{display:block;font-size:17px;color:var(--accent)}.reward small{font-size:10px;color:var(--muted)}
+.quest-xp{font-size:10px;color:var(--accent);border:1px solid #3b5031;border-radius:99px;padding:4px 7px;white-space:nowrap}
+.level-up-pop{display:none;position:fixed;inset:0;background:#05080ddd;z-index:20;align-items:center;justify-content:center;padding:24px}.level-up-pop.show{display:flex}.level-up-inner{max-width:320px;width:100%;background:linear-gradient(145deg,#263749,#111923);border:1px solid #9bcf6c;border-radius:24px;text-align:center;padding:28px;box-shadow:0 20px 70px #0009}.level-up-inner .star{font-size:52px}.level-up-inner h2{font-size:26px;color:var(--accent);margin:8px 0}.level-up-inner p{color:#b8c4d3;font-size:13px}
+
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div class="brand">LEVEL UP / PERSONAL OS</div><div class="year">2027 · 365 DAYS</div></div>
+ <div id="dashboard" class="page active">
+  <h1>Become better.<br><span style="color:var(--accent)">Every single day.</span></h1>
+  <div class="sub" id="todayLabel"></div>
+  <div class="hero">
+   <div class="herohead"><div><div class="eyebrow">TODAY'S PROGRESS</div><div class="big"><span id="doneCount">0</span><small> / <span id="taskCount">6</span> tasks</small></div><div class="sub" style="margin-top:4px">ทำทีละอย่าง แต่ทำอย่างต่อเนื่อง</div></div><div class="ring" id="ring"><b id="pct">0%</b></div></div>
+   <div class="bar"><span id="mainBar"></span></div>
+  </div>
+  <div class="level-card">
+   <div class="level-top"><div><div class="eyebrow">PLAYER STATUS</div><div class="level-name" id="rankName">LEVEL 1 · ROOKIE</div><div class="xp" id="xpText">0 / 100 XP</div></div><div class="level-badge" id="levelBadge">1</div></div>
+   <div class="xpbar"><span id="xpBar"></span></div>
+   <div class="level-meta"><span id="totalXp">TOTAL XP · 0</span><span id="nextLevel">อีก 100 XP เพื่อเลเวลถัดไป</span></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong id="streak">0</strong><small>DAY STREAK</small></div>
+   <div class="stat"><strong id="daysLeft">364</strong><small>DAYS LEFT</small></div>
+   <div class="stat"><strong id="totalDone">0</strong><small>TASKS DONE</small></div>
+  </div>
+  <div class="section"><h2>Daily missions</h2><span>เช็กเมื่อทำสำเร็จ</span></div>
+  <div class="tasks" id="taskList"></div>
+  <div class="actions"><button class="primary" onclick="completeAll()">เช็กครบทุกกิจกรรม</button><button onclick="resetToday()">รีเซ็ตวันนี้</button></div>
+  <div class="section"><h2>RPG rewards</h2><span>ทำภารกิจเพื่อรับ XP</span></div>
+  <div class="reward-grid">
+   <div class="reward"><strong>+10 XP</strong><small>ภารกิจรายวัน</small></div>
+   <div class="reward"><strong>+25 XP</strong><small>ทำครบ 1 วัน</small></div>
+   <div class="reward"><strong>+100 XP</strong><small>ครบ 7 วันติด</small></div>
+  </div>
+  <div class="section"><h2>Focus areas</h2><span>เป้าหมายปี 2027</span></div>
+  <div class="goals" id="goalGrid"></div>
+ </div>
+ <div id="progress" class="page">
+  <h1>Progress</h1><div class="sub">ดูความสม่ำเสมอของตัวเอง</div>
+  <div class="section"><h2>Last 28 days</h2><span>ช่องสีเขียว = เช็กอินครบ</span></div><div class="card"><div class="history" id="history"></div></div>
+  <div class="section"><h2>Personal metrics</h2><span>บันทึกและติดตาม</span></div>
+  <div class="card">
+   <div class="field"><label>น้ำหนัก (kg)</label><input id="weight" type="number" step=".1" placeholder="เช่น 73"></div>
+   <div class="field"><label>รอบเอว (cm)</label><input id="waist" type="number" step=".1" placeholder="เช่น 85"></div>
+   <div class="field"><label>ชั่วโมงนอนเมื่อคืน</label><input id="sleep" type="number" step=".5" placeholder="เช่น 7.5"></div>
+   <div class="field"><label>Pull-ups สูงสุด</label><input id="pullups" type="number" placeholder="เช่น 6"></div>
+   <button class="primary" onclick="saveMetrics()">บันทึกตัวเลข</button>
+   <p class="note" id="metricStatus">ตัวเลขที่บันทึกจะอยู่ในอุปกรณ์นี้</p>
+  </div>
+ </div>
+ <div id="journal" class="page">
+  <h1>Daily journal</h1><div class="sub">ปิดท้ายวันด้วยการทบทวนตัวเอง</div>
+  <div class="card" style="margin-top:18px">
+   <div class="field"><label>วันนี้รู้สึกอย่างไร?</label><textarea id="mood" placeholder="วันนี้ฉันรู้สึก..."></textarea></div>
+   <div class="field"><label>สิ่งที่ทำได้ดี 1 อย่าง</label><textarea id="win" placeholder="ฉันภูมิใจที่..."></textarea></div>
+   <div class="field"><label>สิ่งที่อยากปรับปรุงพรุ่งนี้</label><textarea id="tomorrow" placeholder="พรุ่งนี้ฉันจะ..."></textarea></div>
+   <button class="primary" onclick="saveJournal()">บันทึกไดอารี่</button>
+  </div>
+  <div class="section"><h2>Reminder settings</h2><span>แจ้งเตือนเมื่อแอปเปิดอยู่</span></div>
+  <div class="card">
+   <p class="note">ตั้งเวลาเตือนกิจกรรมได้ แอปจะเตือนด้วยเสียง/การแจ้งเตือนในขณะที่หน้าแอปเปิดอยู่ ทั้งนี้ iPhone ไม่รับประกันการปลุกตามเวลาจากเว็บแอปที่ปิดอยู่ ต้องติดตั้งและโฮสต์เป็น PWA พร้อมระบบ push เพิ่มเติม</p>
+   <div class="field"><label>เริ่มวัน</label><input type="time" id="morning" value="06:30"></div>
+   <div class="field"><label>ออกกำลังกาย</label><input type="time" id="workout" value="19:00"></div>
+   <div class="field"><label>ภาษาอังกฤษ</label><input type="time" id="english" value="20:30"></div>
+   <div class="field"><label>ไดอารี่ / เตรียมนอน</label><input type="time" id="journalTime" value="21:30"></div>
+   <div class="actions"><button class="primary" onclick="enableReminders()">เปิดเสียงเตือน</button><button onclick="testSound()">ทดสอบเสียง</button></div>
+   <p class="note" id="notifyStatus">ต้องกดอนุญาตการแจ้งเตือนใน Safari หากรองรับ</p>
+  </div>
+ </div>
+ <div id="settings" class="page">
+  <h1>My system</h1><div class="sub">เป้าหมายและข้อมูลส่วนตัว</div>
+  <div class="card" style="margin-top:18px">
+   <div class="field"><label>เป้าหมายเงินสำรอง (บาท)</label><input type="number" id="savingsGoal" value="75000"></div>
+   <div class="field"><label>เงินสำรองปัจจุบัน (บาท)</label><input type="number" id="savingsNow" value="0"></div>
+   <div class="field"><label>เป้าหมายภาษาอังกฤษ</label><input value="C1" id="englishGoal"></div>
+   <div class="field"><label>เป้าหมายออกกำลังกายต่อสัปดาห์ (วัน)</label><input type="number" id="trainingGoal" value="4"></div>
+   <button class="primary" onclick="saveSettings()">บันทึกเป้าหมาย</button>
+  </div>
+  <div class="section"><h2>Data</h2></div>
+  <div class="card"><p class="note">ข้อมูลถูกเก็บใน local storage ของเบราว์เซอร์บนอุปกรณ์นี้ หากล้างข้อมูล Safari หรือเปลี่ยนอุปกรณ์ ข้อมูลอาจหายได้</p><div class="actions"><button onclick="exportData()">ส่งออกข้อมูลสำรอง</button><button onclick="clearData()">ล้างข้อมูลทั้งหมด</button></div></div>
+ </div>
+</div>
+<nav class="tabs">
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">◈<br>Today</button>
+ <button data-page="progress" onclick="showPage('progress',this)">▥<br>Progress</button>
+ <button data-page="journal" onclick="showPage('journal',this)">✎<br>Journal</button>
+ <button data-page="settings" onclick="showPage('settings',this)">⚙<br>System</button>
+</nav>
+<div class="level-up-pop" id="levelPop"><div class="level-up-inner"><div class="star">🏆</div><div class="eyebrow">LEVEL UP!</div><h2 id="newLevelText">LEVEL 2</h2><p>ยอดเยี่ยม! ความสม่ำเสมอของมึงกำลังเพิ่มพลังให้ตัวเอง</p><button class="primary" onclick="closeLevelPop()">ไปต่อ!</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='levelup2027.v1';
+const tasks=[['movement','🏋️','ออกกำลังกาย / เคลื่อนไหว','เวท คาร์ดิโอ หรือเดินให้ถึงเป้า'],['nutrition','🥗','กินดีและดื่มน้ำ','โปรตีนพอ ผักผลไม้ และน้ำ'],['sleep','🌙','ดูแลการนอน','ตั้งเป้านอนให้ได้ 7–9 ชั่วโมง'],['english','🌐','ภาษาอังกฤษ 45 นาที','ฟัง พูด อ่าน หรือเขียน'],['learn','📚','เรียนรู้ 15 นาที','อ่านหนังสือหรือทักษะวิชาชีพ'],['journal','✍️','ทบทวนตัวเอง','เขียนไดอารี่และวางแผนพรุ่งนี้']];
+const goals=[['💪','Body','V-shape · strength'],['❤️','Health','Sleep · nutrition · quit smoking'],['🧠','Mind','Discipline · emotional balance'],['🌐','English','Build toward C1'],['🏛️','Architecture','Portfolio · BIM · license'],['💰','Finance','Emergency fund ฿75,000']];
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{checks:{},metrics:{},journals:{},settings:{},xpEvents:{}}}catch(e){return {checks:{},metrics:{},journals:{},settings:{},xpEvents:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayNum(){let a=new Date(2027,0,1),b=new Date();return Math.max(1,Math.min(365,Math.floor((b-a)/86400000)+1))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function levelFromXP(xp){let level=1,remain=xp,need=100;while(remain>=need){remain-=need;level++;need=100+(level-1)*25;}return {level,into:remain,need};}
+function totalXP(){return Object.values(data.xpEvents||{}).reduce((a,b)=>a+b,0);}
+function awardXP(key,amount){data.xpEvents=data.xpEvents||{};if(!data.xpEvents[key]){let old=levelFromXP(totalXP()).level;data.xpEvents[key]=amount;persist();let now=levelFromXP(totalXP()).level;if(now>old){document.getElementById('newLevelText').textContent='LEVEL '+now;document.getElementById('levelPop').classList.add('show');sound();} } }
+function closeLevelPop(){document.getElementById('levelPop').classList.remove('show');}
+function refreshLevel(){let xp=totalXP(),l=levelFromXP(xp);document.getElementById('rankName').textContent='LEVEL '+l.level+' · '+(l.level<5?'ROOKIE':l.level<10?'RISING HERO':l.level<20?'ELITE':'LEGEND');document.getElementById('levelBadge').textContent=l.level;document.getElementById('xpText').textContent=l.into+' / '+l.need+' XP';document.getElementById('xpBar').style.width=(l.into/l.need*100)+'%';document.getElementById('totalXp').textContent='TOTAL XP · '+xp;document.getElementById('nextLevel').textContent='อีก '+(l.need-l.into)+' XP เพื่อเลเวลถัดไป';}
+function render(){
+ let key=dateKey(),checks=data.checks[key]||{};let done=tasks.filter(t=>checks[t[0]]).length,p=Math.round(done/tasks.length*100);
+ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('doneCount').textContent=done;document.getElementById('taskCount').textContent=tasks.length;document.getElementById('pct').textContent=p+'%';document.getElementById('ring').style.setProperty('--p',p+'%');document.getElementById('mainBar').style.width=p+'%';
+ let total=Object.values(data.checks).reduce((n,x)=>n+Object.values(x).filter(Boolean).length,0);document.getElementById('totalDone').textContent=total;
+ let streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);let c=data.checks[dateKey(d)]||{};if(tasks.every(t=>c[t[0]]))streak++;else if(i>0)break;}document.getElementById('streak').textContent=streak;
+ if(streak>=7)awardXP('streak:'+dateKey()+':'+streak,100);
+ document.getElementById('daysLeft').textContent=Math.max(0,365-dayNum());
+ document.getElementById('taskList').innerHTML=tasks.map(t=>`<div class="task ${checks[t[0]]?'done':''}"><input type="checkbox" ${checks[t[0]]?'checked':''} onchange="toggleTask('${t[0]}',this.checked)"><label><b>${t[1]} ${t[2]}</b><small>${t[3]}</small></label><span class="pill">${checks[t[0]]?'DONE':'DAILY'}</span></div>`).join('');
+ document.getElementById('goalGrid').innerHTML=goals.map(g=>`<div class="goal"><div class="emoji">${g[0]}</div><b>${g[1]}</b><small>${g[2]}</small><div class="bar"><span style="width:${Math.min(100,total/2190*100)}%"></span></div></div>`).join('');
+ refreshLevel();
+ let hist='';for(let i=27;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let c=data.checks[dateKey(d)]||{};let hit=tasks.every(t=>c[t[0]]);hist+=`<div class="day ${hit?'hit':''} ${i===0?'today':''}">${d.getDate()}</div>`}document.getElementById('history').innerHTML=hist;
+}
+function toggleTask(id,v){let k=dateKey();data.checks[k]=data.checks[k]||{};let was=!!data.checks[k][id];data.checks[k][id]=v;if(v&&!was)awardXP(k+':'+id,10);if(!v&&was){/* XP earned is retained to reward consistency, not penalize edits */}if(v&&tasks.every(t=>data.checks[k][t[0]]))awardXP(k+':daily-complete',25);persist();render();if(v)toast('+'+(was?0:10)+' XP · ภารกิจสำเร็จ!')}
+function completeAll(){let k=dateKey();data.checks[k]=data.checks[k]||{};tasks.forEach(t=>{if(!data.checks[k][t[0]])awardXP(k+':'+t[0],10);data.checks[k][t[0]]=true});awardXP(k+':daily-complete',25);persist();render();toast('ภารกิจครบแล้ว · รับ XP!')}
+function resetToday(){delete data.checks[dateKey()];persist();render();toast('รีเซ็ตเช็กอินวันนี้แล้ว')}
+function showPage(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='progress')loadMetrics();if(id==='journal')loadJournal();if(id==='settings')loadSettings()}
+function saveMetrics(){data.metrics[dateKey()]={weight:val('weight'),waist:val('waist'),sleep:val('sleep'),pullups:val('pullups')};persist();document.getElementById('metricStatus').textContent='บันทึกแล้ว · '+dateKey();toast('บันทึกตัวเลขแล้ว')}
+function val(id){return document.getElementById(id).value}
+function loadMetrics(){let m=data.metrics[dateKey()]||{};['weight','waist','sleep','pullups'].forEach(k=>document.getElementById(k).value=m[k]||'')}
+function saveJournal(){data.journals[dateKey()]={mood:val('mood'),win:val('win'),tomorrow:val('tomorrow')};persist();toast('บันทึกไดอารี่แล้ว')}
+function loadJournal(){let j=data.journals[dateKey()]||{};['mood','win','tomorrow'].forEach(k=>document.getElementById(k).value=j[k]||'')}
+function saveSettings(){data.settings={savingsGoal:val('savingsGoal'),savingsNow:val('savingsNow'),englishGoal:val('englishGoal'),trainingGoal:val('trainingGoal')};persist();toast('บันทึกเป้าหมายแล้ว')}
+function loadSettings(){let s=data.settings;['savingsGoal','savingsNow','englishGoal','trainingGoal'].forEach(k=>{if(s[k]!==undefined)document.getElementById(k).value=s[k]})}
+function sound(){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.22)}catch(e){}}
+function testSound(){sound();toast('ทดสอบเสียงแล้ว')}
+let reminderTimer=null;
+async function enableReminders(){if('Notification'in window){let p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent='สิทธิ์แจ้งเตือน: '+p+(p==='granted'?' · เปิดหน้าแอปไว้เพื่อรับการเตือนตามเวลา':'');}else document.getElementById('notifyStatus').textContent='เบราว์เซอร์นี้ไม่รองรับ Notifications';schedule();sound();toast('เปิดการเตือนในขณะที่แอปทำงานแล้ว')}
+function schedule(){if(reminderTimer)clearInterval(reminderTimer);let times=[['morning','เริ่มวันใหม่'],['workout','ถึงเวลาออกกำลังกาย'],['english','ฝึกภาษาอังกฤษ 45 นาที'],['journalTime','เขียนไดอารี่และเตรียมนอน']];let sent={};reminderTimer=setInterval(()=>{let now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');times.forEach(([id,msg])=>{if(val(id)===hm&&now.getSeconds()<3&&!sent[id+dateKey()]){sent[id+dateKey()]=1;sound();if('Notification'in window&&Notification.permission==='granted')new Notification('LEVEL UP 2027',{body:msg});else toast(msg)}})},1000)}
+function exportData(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='level-up-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('ลบข้อมูลเช็กอินและบันทึกทั้งหมดใช่ไหม?')){localStorage.removeItem(KEY);data=load();render();toast('ล้างข้อมูลแล้ว')}}
+render();loadSettings();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

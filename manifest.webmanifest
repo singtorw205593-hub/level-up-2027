@@ -1,0 +1,9 @@
+{
+  "name": "LEVEL UP 2027",
+  "short_name": "LEVEL UP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": []
+}
