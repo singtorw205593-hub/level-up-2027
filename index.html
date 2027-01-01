@@ -63,6 +63,8 @@ button.primary{font-size:14px}
 
 
 .learning-grid{display:grid;gap:11px}.course{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.course h3{font-size:15px;margin:0 0 4px}.course p{font-size:12px;color:var(--muted);margin:0 0 10px}.course button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-top:7px}.video-wrap{display:none;margin-top:12px;overflow:hidden;border-radius:12px;background:#000;aspect-ratio:16/9}.video-wrap.show{display:block}.video-wrap iframe{width:100%;height:100%;border:0}.course-tag{font-size:10px;color:var(--accent);margin-bottom:6px;display:block}.learn-tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.learn-tabs button{white-space:nowrap}.learn-tabs button.active{background:var(--accent);color:#11170c;border-color:var(--accent)}
+
+.exercise-modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;align-items:center;justify-content:center;padding:18px}.exercise-modal.show{display:flex}.exercise-modal-card{width:100%;max-width:560px;background:#121722;border:1px solid #40516a;border-radius:18px;padding:14px}.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.exercise-modal .video-wrap{display:block}
 </style>
 </head>
 <body>
@@ -106,18 +108,22 @@ button.primary{font-size:14px}
  <div id="plan" class="page">
   <h1>แผนฝึกของมึง</h1><div class="sub">เลือกวัน ดูท่า ทำตามจำนวนเซต แล้วกดวิดีโอถ้ายังไม่แน่ใจ</div>
   <div class="section"><h2>เลือกวัน</h2><span>ตาราง 7 วัน วนซ้ำทุกสัปดาห์</span></div>
-  <div class="card" style="margin:12px 0">
-   <b>🎥 คลังวิดีโอสอนท่าออกกำลังกาย</b>
-   <div class="actions">
-    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique" target="_blank" rel="noopener">▶ อก หลัง ไหล่ แขน</a>
-    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/lower-body-exercise-technique" target="_blank" rel="noopener">▶ ขาและสะโพก</a>
-    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique" target="_blank" rel="noopener">▶ หน้าท้องและ Core</a>
-    <a class="demo-link" href="https://middlesexhealth.org/learning-center/life-stages-and-living-well/free-weights" target="_blank" rel="noopener">▶ ดัมเบลและแขน</a>
-   </div>
-   <div class="demo-note">เลือกวันด้านล่าง แล้วกดปุ่มวิดีโอใต้ชื่อท่าเพื่อดูวิธีทำก่อนออกกำลังกาย</div>
-  </div>
+  <div class="card" style="margin:12px 0"><b>🎥 วิดีโอสาธิตท่าออกกำลังกาย</b><div class="demo-note">เลือกวันแล้วกดปุ่มใต้ชื่อท่า วิดีโอจะเล่นในแอปทันที</div></div>
   <div class="week-nav" id="weekNav"></div>
   <div id="dayPlan"></div>
+  <div class="section"><h2>🌙 ตารางพัฒนาตัวเองหลัง 19:00</h2><span>ทุกวัน · ถึง 23:00</span></div>
+  <div class="card" id="eveningSchedule">
+   <div class="plan-item"><span>19:00</span><div><b>🏋️ ออกกำลังกาย / Active Recovery</b><small>ทำตามแผนประจำวัน ถ้าวันพักให้เดินและยืดเหยียดเบา ๆ</small></div></div>
+   <div class="plan-item"><span>20:00</span><div><b>🚿 อาบน้ำ + มื้อเย็น</b><small>เติมโปรตีนและผัก ดื่มน้ำให้พอ</small></div></div>
+   <div class="plan-item"><span>20:30</span><div><b>🇬🇧 English · 45 นาที</b><small>10 นาทีฟัง · 10 นาทีพูดตาม · 15 นาทีอ่าน/ศัพท์ · 10 นาทีเขียน</small></div></div>
+   <div class="plan-item"><span>21:15</span><div><b>🏛️ Architecture / Software · 30 นาที</b><small>สลับ AutoCAD, SketchUp, Revit/BIM, วัสดุ และ Construction Detail</small></div></div>
+   <div class="plan-item"><span>21:45</span><div><b>📖 อ่านหนังสือ · 15 นาที</b><small>อ่านความรู้หรือทบทวนบทเรียนวันนี้</small></div></div>
+   <div class="plan-item"><span>22:00</span><div><b>💰 เช็กรายจ่าย + ✍️ บันทึกไดอารี่</b><small>จดรายจ่ายและสรุปสิ่งที่ทำได้ดี/สิ่งที่จะปรับ</small></div></div>
+   <div class="plan-item"><span>22:10</span><div><b>🎒 เตรียมพรุ่งนี้ + ผ่อนคลาย</b><small>เตรียมเสื้อผ้า/อุปกรณ์ วางแผน 3 งานสำคัญ</small></div></div>
+   <div class="plan-item"><span>22:30</span><div><b>🌙 ลดหน้าจอและเตรียมนอน</b><small>ปิดหน้าจอและเข้านอนประมาณ 23:00 เพื่อให้ได้นอน 7–9 ชั่วโมง</small></div></div>
+   <div class="actions"><button class="primary" onclick="enableEveningAlarms()">🔔 เปิดเสียงเตือนทุกช่วงเวลา</button><button onclick="testSound()">ทดสอบเสียง</button></div>
+   <p class="note" id="eveningAlarmStatus">เสียงเตือนทำงานเมื่อเปิดแอปค้างไว้และหน้าแอปยังทำงานอยู่</p>
+  </div>
   <div class="section"><h2>Daily growth routine</h2><span>ทำทุกวัน</span></div>
   <div class="card">
    <div class="plan-item"><span>🌐</span><div><b>English · 45 นาที</b><small>10 นาทีฟังคลิป/พอดแคสต์ · 10 นาที shadowing พูดตาม · 15 นาทีอ่านหรือเรียนคำศัพท์ในบริบท · 10 นาทีเขียนสรุป 5–8 ประโยค</small></div></div>
@@ -165,7 +171,7 @@ button.primary{font-size:14px}
    <div class="reminder-row"><div><b>🌐 ภาษาอังกฤษ 45 นาที</b><small>ฟัง พูด อ่าน เขียน</small></div><input type="time" id="english" value="20:00"></div>
    <div class="reminder-row"><div><b>🏛️ พัฒนาทักษะอาชีพ</b><small>ฝึกเครื่องมือหรือความรู้สถาปัตย์</small></div><input type="time" id="careerTime" value="20:50"></div>
    <div class="reminder-row"><div><b>✍️ ไดอารี่ + เตรียมนอน</b><small>ทบทวนวันและปิดหน้าจอ</small></div><input type="time" id="journalTime" value="21:30"></div>
-   <div class="actions"><button class="primary" onclick="enableReminders()">อนุญาตและเริ่มเตือน</button><button onclick="testSound()">ทดสอบเสียง</button><button onclick="testNotification()">ทดสอบแจ้งเตือน</button></div>
+   <div class="actions"><button class="primary" onclick="enableEveningAlarms()">อนุญาตและเริ่มเตือน</button><button onclick="testSound()">ทดสอบเสียง</button><button onclick="enableEveningAlarms()">ทดสอบแจ้งเตือน</button></div>
    <p class="note" id="notifyStatus">ยังไม่ได้เปิดระบบเตือนในหน้านี้</p>
   </div>
  </div>
@@ -190,6 +196,7 @@ button.primary{font-size:14px}
  <button data-page="journal" onclick="showPage('journal',this)">📝<br>บันทึก/เตือน</button>
  <button data-page="settings" onclick="showPage('settings',this)">⚙️<br>ตั้งค่า</button>
 </nav>
+<div id="exercisePlayer" class="exercise-modal" onclick="if(event.target===this)closeExercisePlayer()"></div>
 <div class="level-up-pop" id="levelPop"><div class="level-up-inner"><div class="star">🏆</div><div class="eyebrow">LEVEL UP!</div><h2 id="newLevelText">LEVEL 2</h2><p>ยอดเยี่ยม! ความสม่ำเสมอของมึงกำลังเพิ่มพลังให้ตัวเอง</p><button class="primary" onclick="closeLevelPop()">ไปต่อ!</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -218,25 +225,28 @@ const weeklyPlan=[
  {day:'เสาร์',title:'Full Body + Skill',focus:'ฝึกทั้งตัวและทบทวนทักษะ',work:'ความหนักปานกลาง ไม่ฝืนจนหมดแรง',steps:['Goblet squat 3 × 10','Push-up 3 × 8–12','Row 3 × 10–12','Hip hinge / Romanian deadlift 2 × 12','เดินเร็ว 10–15 นาที','ทำ portfolio หรือฝึกโปรแกรมสถาปัตย์ 45–60 นาที']}
 ];
 function renderPlan(){let today=new Date().getDay();let order=[1,2,3,4,5,6,0];let nav=document.getElementById('weekNav');if(!nav)return;nav.innerHTML=order.map(i=>`<button class="${i===today?'active':''}" onclick="showPlanDay(${i},this)">${weeklyPlan[i].day}</button>`).join('');showPlanDay(today,nav.querySelector('.active'));}
-function demoForExercise(text){
- let t=text.toLowerCase();
- if(/push.?up|push up/.test(t)) return ['ดูวิดีโอสาธิต Push-up','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
- if(/row|pull.?up|chin.?up/.test(t)) return ['ดูวิดีโอสาธิตท่าดึง/Row','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
- if(/shoulder press|lateral raise|reverse fly|face pull/.test(t)) return ['ดูวิดีโอสาธิตไหล่','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
- if(/biceps curl|triceps extension/.test(t)) return ['ดูวิดีโอสาธิตแขน','https://middlesexhealth.org/learning-center/life-stages-and-living-well/free-weights'];
- if(/squat|lunge|romanian deadlift|rdl|glute bridge|hip hinge/.test(t)) return ['ดูวิดีโอสาธิตขา/สะโพก','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/lower-body-exercise-technique'];
- if(/plank|dead bug|bird dog|side plank/.test(t)) return ['ดูวิดีโอสาธิตหน้าท้อง/Core','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique'];
- return null;
+const exerciseClips=[
+ {match:/push.?up/i,title:'Push-up clocks · ตัวอย่างวิดีโอวิดพื้น',id:'Y2oTRppxnL0',start:0,end:45,desc:'ตัวอย่างวิดพื้นแบบเคลื่อนไหวควบคุม'},
+ {match:/row|pull.?up|chin.?up/i,title:'Dead hang · เตรียมแรงจับบาร์',id:'RjkVdJaHdZk',start:0,end:45,desc:'ฝึกแรงจับและการควบคุมหัวไหล่ก่อน pull-up'},
+ {match:/squat/i,title:'Squat to press · ตัวอย่าง squat',id:'91E--2M6zr8',start:0,end:45,desc:'สาธิตการย่อตัวและควบคุมเข่า'},
+ {match:/lunge/i,title:'Reverse lunge',id:'WlGj3ABffAw',start:0,end:45,desc:'สาธิตการก้าวถอยหลังและทรงตัว'},
+ {match:/plank|dead bug|bird dog|side plank/i,title:'Plank variation',id:'LICrkuVmD4M',start:0,end:45,desc:'ตัวอย่างการฝึกแกนกลางลำตัว'},
+ {match:/walk|cardio/i,title:'Low-impact cardio',id:'kiXoajlAQUo',start:0,end:45,desc:'ตัวอย่างการเคลื่อนไหวคาร์ดิโอ'}
+];
+function exerciseClipFor(text){return exerciseClips.find(c=>c.match.test(text));}
+function playExercise(id){
+ let c=exerciseClips.find(x=>x.id===id);if(!c)return;
+ let modal=document.getElementById('exercisePlayer');
+ modal.innerHTML=`<div class="exercise-modal-card"><div class="row-head"><b>${c.title}</b><button onclick="closeExercisePlayer()">ปิด ✕</button></div><div class="video-wrap show"><iframe src="https://www.youtube-nocookie.com/embed/${c.id}?start=${c.start}&end=${c.end}&playsinline=1&rel=0" title="${c.title}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="note">${c.desc} · แสดงช่วง ${c.start}–${c.end} วินาทีแรก</p></div>`;
+ modal.classList.add('show');
 }
+function closeExercisePlayer(){let m=document.getElementById('exercisePlayer');m.classList.remove('show');m.innerHTML='';}
 function showPlanDay(i,btn){
- document.querySelectorAll('#weekNav button').forEach(x=>x.classList.remove('active'));
- if(btn)btn.classList.add('active');
+ document.querySelectorAll('#weekNav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');
  let p=weeklyPlan[i];
- document.getElementById('dayPlan').innerHTML=`<div class="plan-day">
- <div class="eyebrow">TODAY'S TRAINING · ${p.day}</div><h3>${p.title}</h3><div class="sub">${p.focus}</div><p class="note">${p.work}</p>
- ${p.steps.map((x,j)=>{let d=demoForExercise(x);return `<div class="plan-item"><span>${j+1}.</span><div>${x}${d?`<br><a class="demo-link" href="${d[1]}" target="_blank" rel="noopener">▶ ${d[0]}</a>`:''}</div></div>`}).join('')}
- <div class="demo-note">วิดีโอสาธิตเปิดจากแหล่งความรู้ด้านการฝึก เช่น UCLA Health และ Middlesex Health ให้ดูท่าช้า ๆ ก่อนเริ่มเซตจริง</div>
- <p class="note">ภารกิจวันนี้: ทำอย่างมีคุณภาพ ไม่ต้องรีบเพิ่มจำนวน หากทำครบตามฟอร์มให้ถือว่าผ่าน</p></div>`;
+ document.getElementById('dayPlan').innerHTML=`<div class="plan-day"><div class="eyebrow">TODAY'S TRAINING · ${p.day}</div><h3>${p.title}</h3><div class="sub">${p.focus}</div><p class="note">${p.work}</p>
+ ${p.steps.map((x,j)=>{let d=exerciseClipFor(x);return `<div class="plan-item"><span>${j+1}.</span><div>${x}${d?`<br><button class="demo-link" onclick="playExercise('${d.id}')">▶ ดูสาธิตท่านี้ในแอป</button>`:''}</div></div>`}).join('')}
+ <div class="demo-note">คลิปจะแสดงในหน้าต่างของแอป บางท่าที่ไม่มีวิดีโอตรงตัวจะไม่แสดงปุ่มคลิป เพื่อไม่ให้เข้าใจผิดว่าเป็นท่าเดียวกัน</div><p class="note">ทำด้วยฟอร์มที่ถูกต้อง ไม่ต้องรีบเพิ่มจำนวน</p></div>`;
 }
 
 function render(){
@@ -259,14 +269,24 @@ function goToPlan(){let btn=document.querySelector('.tabs button[data-page="plan
 
 const courses=[
  {id:'en1',cat:'english',tag:'ENGLISH · BEGINNER–INTERMEDIATE',title:'English Listening & Speaking Practice',desc:'ฝึกฟังและพูดตามเพื่อสร้างความคุ้นเคยกับภาษาอังกฤษ',video:'tug9rDqJDdQ',task:'ฟัง 5 นาที จด 5 วลี และพูดตามออกเสียง 3 รอบ'},
- {id:'cad1',cat:'software',tag:'AUTOCAD · BEGINNER',title:'AutoCAD Basic Tutorial for Beginners',desc:'เริ่มจากหน้าจอโปรแกรม การวาดเส้น Units และคำสั่งพื้นฐาน',video:'cmR9cfWJRUU',task:'เปิด AutoCAD ตั้ง Units เป็น millimeters แล้วฝึก LINE, OFFSET และ TRIM'},
- {id:'sk1',cat:'software',tag:'SKETCHUP · BEGINNER',title:'Getting Started with SketchUp – Part 1',desc:'เรียนรู้ Orbit, Pan, Zoom และเครื่องมือวาดโมเดลเบื้องต้น',video:'pv7TrGnZ17w',task:'สร้างกล่อง 3 มิติ 1 ชิ้น แล้วทดลอง Orbit, Pan และ Zoom'},
- {id:'rv1',cat:'software',tag:'REVIT / BIM · BEGINNER',title:'Revit – Complete Tutorial for Beginners',desc:'เริ่มโปรเจกต์ วางผนัง ตั้ง Levels และสร้างองค์ประกอบอาคาร',video:'Di-pSpNYHO0',task:'สร้าง Project ใหม่ ตั้ง Levels และวางผนังรอบอาคารอย่างง่าย'},
- {id:'ar1',cat:'architecture',tag:'ARCHITECTURE · PRACTICE',title:'ฝึกอ่านแบบและคิด Detail งานก่อสร้าง',desc:'ฝึกเชื่อมโยงแปลน รูปด้าน รูปตัด และรายละเอียดวัสดุ',video:'',task:'เลือกจุดต่อผนัง–พื้น 1 จุด แล้วสเก็ตช์ Detail พร้อมระบุวัสดุ'},
- {id:'ar2',cat:'architecture',tag:'SUSTAINABLE DESIGN',title:'Sustainable Design – วิเคราะห์อาคาร',desc:'ฝึกคิดเรื่องแดด ลม แสงธรรมชาติ และการเลือกวัสดุ',video:'',task:'วิเคราะห์อาคาร 1 หลัง ระบุ 3 วิธีลดความร้อนและพลังงาน'}
+ {id:'cad1',cat:'software',tag:'AUTOCAD · BEGINNER',title:'AutoCAD Basic Tutorial for Beginners – SourceCAD',desc:'วิดีโอสอนจริง: interface, line, units และคำสั่ง Draw/Modify',video:'cmR9cfWJRUU',task:'ตั้ง Units เป็น millimeters แล้วฝึก LINE, OFFSET และ TRIM'},
+ {id:'sk1',cat:'software',tag:'SKETCHUP · BEGINNER',title:'Getting Started with SketchUp – Trimble SketchUp',desc:'วิดีโอจากช่องทางการ SketchUp: navigation และสร้างบ้านอย่างง่าย',video:'pv7TrGnZ17w',task:'สร้างกล่อง 3 มิติ 1 ชิ้น ทดลอง Orbit, Pan และ Zoom'},
+ {id:'rv1',cat:'software',tag:'REVIT / BIM · OFFICIAL',title:'Autodesk Revit – Getting Started',desc:'หน้าบทเรียนทางการมีวิดีโอสร้าง Levels, Walls, Floors และ Roofs; หากฝังไม่ได้จะไม่แสดงเป็นวิดีโอปลอม',external:'https://help.autodesk.com/view/RVT/2027/ENU//?guid=GUID-C7FC8EF6-6418-431F-ADC6-493C2E911AFF',task:'สร้าง Project ใหม่ ตั้ง Levels และวางผนังรอบอาคาร'},
+ {id:'ar1',cat:'architecture',tag:'ARCHITECTURE · CONSTRUCTION DETAIL',title:'How to Design + Draw Construction Details – 30X40 Design Workshop',desc:'คลิปสอนกระบวนการคิดและเขียน Construction Details ตั้งแต่แนวคิดจนเป็นแบบก่อสร้าง',video:'Y2hJDIUgVZU',task:'เลือกจุดต่อผนัง–พื้น 1 จุด แล้วสเก็ตช์ Detail พร้อมระบุวัสดุ'},
+ {id:'ar3',cat:'architecture',tag:'ARCHITECTURE · DETAIL DRAWING',title:'5x Construction Details – ArchiCAD Tutorial',desc:'ตัวอย่างรายละเอียดก่อสร้าง 5 แบบ เช่น ผนัง อิฐ พื้นคอนกรีต ฐานราก และเสา',video:'m8HCSgWOKI4',task:'วาด detail ผนังกับพื้นคอนกรีต พร้อมใส่ชั้นวัสดุและคำอธิบาย'},
+ {id:'ar2',cat:'architecture',tag:'SUSTAINABLE DESIGN',title:'Sustainable Design – วิเคราะห์อาคาร',desc:'โจทย์ฝึกคิดเรื่องแดด ลม แสงธรรมชาติ และวัสดุ; ยังไม่มีวิดีโอเฉพาะที่ตรวจสอบได้',task:'วิเคราะห์อาคาร 1 หลัง ระบุ 3 วิธีลดความร้อนและพลังงาน'}
 ];
-function filterCourses(cat,btn){document.querySelectorAll('.learn-tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');let list=courses.filter(c=>cat==='all'||c.cat===cat);document.getElementById('courseList').innerHTML=list.map(c=>`<div class="course"><span class="course-tag">${c.tag}</span><h3>${c.title}</h3><p>${c.desc}</p>${c.video?`<button onclick="playCourse('${c.id}')">▶ เล่นวิดีโอในแอป <span>▼</span></button><div class="video-wrap" id="player-${c.id}"></div>`:`<button onclick="toast('บทเรียนนี้เป็นแบบฝึกปฏิบัติ ยังไม่มีวิดีโอฝัง')">📘 เปิดโจทย์ฝึกปฏิบัติ</button>`}<div class="actions"><button onclick="completeCourse('${c.id}')">✓ เรียนจบ รับ 15 XP</button></div><p class="note">ภารกิจ: ${c.task}</p></div>`).join('');}
-function playCourse(id){let c=courses.find(x=>x.id===id);let el=document.getElementById('player-'+id);let open=el.classList.contains('show');document.querySelectorAll('.video-wrap').forEach(x=>{x.classList.remove('show');x.innerHTML=''});if(open)return;el.classList.add('show');el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.video}?playsinline=1&rel=0" title="${c.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;}
+function filterCourses(cat,btn){
+ document.querySelectorAll('.learn-tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');
+ let list=courses.filter(c=>cat==='all'||c.cat===cat);
+ document.getElementById('courseList').innerHTML=list.map(c=>`<div class="course"><span class="course-tag">${c.tag}</span><h3>${c.title}</h3><p>${c.desc}</p>${c.video?`<button onclick="playCourse('${c.id}')">▶ เล่นวิดีโอในแอป <span>▼</span></button><div class="video-wrap" id="player-${c.id}"></div>`:c.external?`<button onclick="playCourse('${c.id}')">▶ เปิดบทเรียนในกรอบแอป</button><div class="video-wrap" id="player-${c.id}"></div>`:`<p class="note">ไม่มีคลิปให้เล่นในขณะนี้ — ไม่แสดงปุ่มวิดีโอหลอก</p>`}<div class="actions"><button onclick="completeCourse('${c.id}')">✓ เรียนจบ รับ 15 XP</button></div><p class="note">ภารกิจ: ${c.task}</p></div>`).join('');
+}
+function playCourse(id){
+ let c=courses.find(x=>x.id===id),el=document.getElementById('player-'+id),open=el.classList.contains('show');
+ document.querySelectorAll('.video-wrap').forEach(x=>{x.classList.remove('show');x.innerHTML=''});if(open)return;el.classList.add('show');
+ if(c.video)el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.video}?playsinline=1&rel=0" title="${c.title}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+ else if(c.external)el.innerHTML=`<iframe src="${c.external}" title="${c.title}" loading="lazy"></iframe><p class="note">ถ้า Autodesk ปิดการแสดงในกรอบนี้ เบราว์เซอร์จะไม่สามารถฝังวิดีโอจากหน้านั้นได้</p>`;
+}
 function completeCourse(id){awardXP('course:'+id,15);toast('รับ 15 XP แล้ว!');refreshLevel();}
 
 function showPage(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='progress')loadMetrics();if(id==='journal')loadJournal();if(id==='settings')loadSettings();if(id==='plan')renderPlan();if(id==='learn')filterCourses('all',document.querySelector('.learn-tabs button'))}
@@ -277,15 +297,27 @@ function saveJournal(){data.journals[dateKey()]={mood:val('mood'),win:val('win')
 function loadJournal(){let j=data.journals[dateKey()]||{};['mood','win','tomorrow'].forEach(k=>document.getElementById(k).value=j[k]||'')}
 function saveSettings(){data.settings={savingsGoal:val('savingsGoal'),savingsNow:val('savingsNow'),englishGoal:val('englishGoal'),trainingGoal:val('trainingGoal')};persist();toast('บันทึกเป้าหมายแล้ว')}
 function loadSettings(){let s=data.settings;['savingsGoal','savingsNow','englishGoal','trainingGoal'].forEach(k=>{if(s[k]!==undefined)document.getElementById(k).value=s[k]});let r=s.reminderTimes||{};['morning','workout','english','careerTime','journalTime'].forEach(k=>{if(r[k]&&document.getElementById(k))document.getElementById(k).value=r[k]})}
-function sound(){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.22)}catch(e){}}
+let audioContext=null,eveningTimer=null,eveningAlerted={};
+function sound(){
+ try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioContext=audioContext||new C();if(audioContext.state==='suspended')audioContext.resume();
+ [880,660,880].forEach((hz,i)=>{let o=audioContext.createOscillator(),g=audioContext.createGain();o.connect(g);g.connect(audioContext.destination);o.frequency.value=hz;g.gain.value=.16;let t=audioContext.currentTime+i*.22;o.start(t);o.stop(t+.14);});}catch(e){}
+}
 function testSound(){sound();toast('ทดสอบเสียงแล้ว')}
-let reminderTimer=null;
-async function enableReminders(){let status='';if('Notification'in window){let p=await Notification.requestPermission();status='สิทธิ์แจ้งเตือน: '+p;}else status='เบราว์เซอร์นี้ไม่รองรับ Notifications';data.settings.reminderTimes={morning:val('morning'),workout:val('workout'),english:val('english'),careerTime:val('careerTime'),journalTime:val('journalTime')};persist();schedule();sound();document.getElementById('notifyStatus').textContent=status+' · ตั้งเวลาแล้ว แต่ต้องเปิดแอปค้างไว้เพื่อให้ตัวจับเวลาทำงาน';toast('บันทึกเวลาเตือนแล้ว')}
-function testNotification(){if(!('Notification'in window)){toast('เบราว์เซอร์ไม่รองรับแจ้งเตือน');return;}if(Notification.permission==='granted'){new Notification('LEVEL UP 2027',{body:'ทดสอบการแจ้งเตือนสำเร็จ'});sound();}else{document.getElementById('notifyStatus').textContent='กด “อนุญาตและเริ่มเตือน” เพื่อขอสิทธิ์ก่อน';toast('ยังไม่ได้รับอนุญาตแจ้งเตือน')}}
-function schedule(){if(reminderTimer)clearInterval(reminderTimer);let times=[['morning','เริ่มวันใหม่: เปิดตาราง Plan และเลือก 3 งานสำคัญ'],['workout','ถึงเวลาออกกำลังกาย: เปิด Plan แล้วทำโปรแกรมวันนี้'],['english','ฝึกภาษาอังกฤษ 45 นาที'],['careerTime','ฝึกทักษะอาชีพ/สถาปัตยกรรม 30 นาที'],['journalTime','เขียนไดอารี่และเตรียมนอน']];let sent={};reminderTimer=setInterval(()=>{let now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');times.forEach(([id,msg])=>{if(document.getElementById(id)&&val(id)===hm&&now.getSeconds()<3&&!sent[id+dateKey()]){sent[id+dateKey()]=1;sound();if('Notification'in window&&Notification.permission==='granted')new Notification('LEVEL UP 2027',{body:msg});else toast(msg)}})},1000)}
+const eveningTasks=[['19:00','ถึงเวลาออกกำลังกาย / Active Recovery'],['20:00','ถึงเวลาอาบน้ำและกินมื้อเย็น'],['20:30','เริ่มฝึกภาษาอังกฤษ 45 นาที'],['21:15','เริ่มฝึก Architecture / Software 30 นาที'],['21:45','อ่านหนังสือ 15 นาที'],['22:00','เช็กรายจ่ายและเขียนไดอารี่'],['22:10','เตรียมอุปกรณ์และวางแผนพรุ่งนี้'],['22:30','ลดหน้าจอและเตรียมตัวเข้านอน'],['23:00','ถึงเวลาเข้านอน พักผ่อนให้เพียงพอ']];
+function enableEveningAlarms(){
+ sound();localStorage.setItem('levelup_evening_alarms','on');if(eveningTimer)clearInterval(eveningTimer);eveningTimer=setInterval(checkEveningAlarms,1000);
+ let msg='เสียงเตือนเปิดแล้ว แต่จะทำงานเมื่อแอปเปิดค้างอยู่และไม่ถูกพัก';
+ if('Notification'in window)Notification.requestPermission().then(p=>{document.getElementById('eveningAlarmStatus').textContent=msg+(p==='granted'?' · อนุญาตการแจ้งเตือนแล้ว':' · ยังไม่ได้อนุญาต Notification');});
+ else document.getElementById('eveningAlarmStatus').textContent=msg;
+ toast('เปิดเสียงเตือนตารางเย็นแล้ว');
+}
+function checkEveningAlarms(){
+ let n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),key=dateKey()+' '+hm;
+ if(n.getSeconds()<=2&&!eveningAlerted[key]){let item=eveningTasks.find(x=>x[0]===hm);if(item){eveningAlerted[key]=true;sound();toast(item[1]);if('Notification'in window&&Notification.permission==='granted')new Notification('LEVEL UP 2027',{body:item[1]});}}
+}
 function exportData(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='level-up-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('ลบข้อมูลเช็กอินและบันทึกทั้งหมดใช่ไหม?')){localStorage.removeItem(KEY);data=load();render();toast('ล้างข้อมูลแล้ว')}}
-render();loadSettings();if(data.settings.reminderTimes && 'Notification' in window && Notification.permission==='granted'){schedule();}
+render();loadSettings();if(localStorage.getItem('levelup_evening_alarms')==='on'){eveningTimer=setInterval(checkEveningAlarms,1000);}
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
