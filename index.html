@@ -28,14 +28,52 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
 
 .plan-day{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.plan-day h3{margin:0 0 8px;font-size:15px}.plan-item{display:flex;gap:9px;padding:8px 0;border-top:1px solid #222c39;font-size:12px;line-height:1.5}.plan-item b{display:block;color:var(--text)}.plan-item small{color:var(--muted)}.plan-tag{font-size:10px;color:var(--accent);border:1px solid #3b5031;border-radius:99px;padding:3px 7px}.exercise-step{margin:5px 0;padding-left:4px}.week-nav{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.week-nav button{white-space:nowrap}.week-nav button.active{background:var(--accent);color:#11170c;border-color:var(--accent)}.reminder-row{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.reminder-row:last-child{border:0}.reminder-row b{font-size:12px}.reminder-row small{display:block;color:var(--muted);font-size:10px}
 
+
+.demo-link{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:7px 10px;border:1px solid #40516a;border-radius:9px;color:var(--accent);text-decoration:none;font-size:11px;font-weight:700;background:#182230}
+.demo-link:active{opacity:.75}.demo-note{color:var(--muted);font-size:10px;margin-top:8px;line-height:1.5}
+
+
+/* UX refresh: clearer hierarchy, larger touch targets, Thai-first navigation */
+body{font-size:16px;line-height:1.55}
+.app{max-width:620px;padding:18px 15px 112px}
+.top{margin-bottom:18px}.brand{letter-spacing:1.8px;font-size:11px}
+h1{font-size:27px;line-height:1.22}.sub{font-size:13px;line-height:1.5}
+.hero{padding:17px;border-radius:19px;margin:14px 0}
+.section{margin:21px 2px 10px}.section h2{font-size:16px}
+.stat,.card,.goal,.task,.plan-day{border-radius:15px}
+.task{padding:14px;gap:12px;min-height:72px}
+.task input{width:24px;height:24px}
+.task b{font-size:14px;line-height:1.35}.task small{font-size:12px;line-height:1.4;display:block;margin-top:3px}
+button{min-height:44px;font-size:13px;padding:11px 14px}
+button.primary{font-size:14px}
+.tabs{justify-content:space-around;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.tabs button{min-width:0;max-width:none;flex:1;font-size:11px;line-height:1.45;min-height:52px;padding:6px 2px}
+.tabs button.active{background:#1b2734;border-radius:12px}
+.week-nav button{min-height:42px;padding:9px 13px}
+.plan-day{padding:16px}.plan-item{font-size:13px;line-height:1.6;padding:11px 0}
+.plan-item>div{min-width:0}.demo-link{min-height:38px;font-size:12px;padding:8px 11px}
+.reminder-row{grid-template-columns:minmax(0,1fr) 105px;gap:8px;padding:12px 0}
+.reminder-row input{min-height:42px}
+.quick-start{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#26384a,#17212d);border:1px solid #40516a;border-radius:16px;padding:14px;margin:14px 0}
+.quick-start .qicon{font-size:27px}.quick-start .qbody{flex:1;min-width:0}.quick-start b{display:block;font-size:14px}.quick-start small{display:block;color:#aab6c5;font-size:11px;line-height:1.4}
+.quick-start button{background:var(--accent);color:#11170c;border-color:var(--accent);white-space:nowrap}
+.page-intro{margin-bottom:15px}
+.task-tip{font-size:11px;color:#aab6c5;background:#17202b;border-radius:10px;padding:9px 11px;margin-top:9px}
+@media(min-width:520px){.goals{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top"><div class="brand">LEVEL UP / PERSONAL OS</div><div class="year">2027 · 365 DAYS</div></div>
  <div id="dashboard" class="page active">
-  <h1>Become better.<br><span style="color:var(--accent)">Every single day.</span></h1>
+  <h1>วันนี้มึงจะเก่งขึ้นอีกนิด<br><span style="color:var(--accent)">เริ่มจากภารกิจแรก</span></h1>
   <div class="sub" id="todayLabel"></div>
+  <div class="quick-start">
+   <div class="qicon">⚔️</div>
+   <div class="qbody"><b>ภารกิจวันนี้อยู่ตรงนี้</b><small>ดูตารางฝึกทีละขั้น พร้อมจำนวนเซตและวิดีโอสาธิต</small></div>
+   <button onclick="goToPlan()">เริ่มเลย</button>
+  </div>
   <div class="hero">
    <div class="herohead"><div><div class="eyebrow">TODAY'S PROGRESS</div><div class="big"><span id="doneCount">0</span><small> / <span id="taskCount">6</span> tasks</small></div><div class="sub" style="margin-top:4px">ทำทีละอย่าง แต่ทำอย่างต่อเนื่อง</div></div><div class="ring" id="ring"><b id="pct">0%</b></div></div>
    <div class="bar"><span id="mainBar"></span></div>
@@ -50,7 +88,8 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
    <div class="stat"><strong id="daysLeft">364</strong><small>DAYS LEFT</small></div>
    <div class="stat"><strong id="totalDone">0</strong><small>TASKS DONE</small></div>
   </div>
-  <div class="section"><h2>Daily missions</h2><span>เช็กเมื่อทำสำเร็จ</span></div>
+  <div class="section"><h2>ภารกิจประจำวัน</h2><span>ติ๊กหลังทำเสร็จ</span></div>
+  <div class="task-tip">เริ่มจากปุ่ม “เริ่มเลย” เพื่อดูรายละเอียดการฝึกก่อน แล้วค่อยกลับมาติ๊กภารกิจที่ทำสำเร็จ</div>
   <div class="tasks" id="taskList"></div>
   <div class="actions"><button class="primary" onclick="completeAll()">เช็กครบทุกกิจกรรม</button><button onclick="resetToday()">รีเซ็ตวันนี้</button></div>
   <div class="section"><h2>RPG rewards</h2><span>ทำภารกิจเพื่อรับ XP</span></div>
@@ -63,8 +102,18 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
   <div class="goals" id="goalGrid"></div>
  </div>
  <div id="plan" class="page">
-  <h1>Weekly training plan</h1><div class="sub">เปิดดูภารกิจของวันนี้ แล้วทำตามทีละขั้น</div>
+  <h1>แผนฝึกของมึง</h1><div class="sub">เลือกวัน ดูท่า ทำตามจำนวนเซต แล้วกดวิดีโอถ้ายังไม่แน่ใจ</div>
   <div class="section"><h2>เลือกวัน</h2><span>ตาราง 7 วัน วนซ้ำทุกสัปดาห์</span></div>
+  <div class="card" style="margin:12px 0">
+   <b>🎥 คลังวิดีโอสอนท่าออกกำลังกาย</b>
+   <div class="actions">
+    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique" target="_blank" rel="noopener">▶ อก หลัง ไหล่ แขน</a>
+    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/lower-body-exercise-technique" target="_blank" rel="noopener">▶ ขาและสะโพก</a>
+    <a class="demo-link" href="https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique" target="_blank" rel="noopener">▶ หน้าท้องและ Core</a>
+    <a class="demo-link" href="https://middlesexhealth.org/learning-center/life-stages-and-living-well/free-weights" target="_blank" rel="noopener">▶ ดัมเบลและแขน</a>
+   </div>
+   <div class="demo-note">เลือกวันด้านล่าง แล้วกดปุ่มวิดีโอใต้ชื่อท่าเพื่อดูวิธีทำก่อนออกกำลังกาย</div>
+  </div>
   <div class="week-nav" id="weekNav"></div>
   <div id="dayPlan"></div>
   <div class="section"><h2>Daily growth routine</h2><span>ทำทุกวัน</span></div>
@@ -79,7 +128,7 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
   <p class="note">แผนออกกำลังกายเป็นแนวทางทั่วไป ปรับน้ำหนักให้ทำได้ด้วยท่าที่ถูกต้อง หยุดหากเจ็บแปลบ เวียนหัว หรือหายใจผิดปกติ และพักเมื่อร่างกายยังล้า</p>
  </div>
  <div id="progress" class="page">
-  <h1>Progress</h1><div class="sub">ดูความสม่ำเสมอของตัวเอง</div>
+  <h1>สถิติความก้าวหน้า</h1><div class="sub">ดูพัฒนาการและบันทึกตัวเลขของตัวเอง</div>
   <div class="section"><h2>Last 28 days</h2><span>ช่องสีเขียว = เช็กอินครบ</span></div><div class="card"><div class="history" id="history"></div></div>
   <div class="section"><h2>Personal metrics</h2><span>บันทึกและติดตาม</span></div>
   <div class="card">
@@ -92,7 +141,7 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
   </div>
  </div>
  <div id="journal" class="page">
-  <h1>Daily journal</h1><div class="sub">ปิดท้ายวันด้วยการทบทวนตัวเอง</div>
+  <h1>บันทึกและการเตือน</h1><div class="sub">ทบทวนวันและตั้งเวลาเตือนกิจกรรม</div>
   <div class="card" style="margin-top:18px">
    <div class="field"><label>วันนี้รู้สึกอย่างไร?</label><textarea id="mood" placeholder="วันนี้ฉันรู้สึก..."></textarea></div>
    <div class="field"><label>สิ่งที่ทำได้ดี 1 อย่าง</label><textarea id="win" placeholder="ฉันภูมิใจที่..."></textarea></div>
@@ -112,7 +161,7 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
   </div>
  </div>
  <div id="settings" class="page">
-  <h1>My system</h1><div class="sub">เป้าหมายและข้อมูลส่วนตัว</div>
+  <h1>ตั้งค่าแอป</h1><div class="sub">เป้าหมายและสำรองข้อมูล</div>
   <div class="card" style="margin-top:18px">
    <div class="field"><label>เป้าหมายเงินสำรอง (บาท)</label><input type="number" id="savingsGoal" value="75000"></div>
    <div class="field"><label>เงินสำรองปัจจุบัน (บาท)</label><input type="number" id="savingsNow" value="0"></div>
@@ -125,17 +174,17 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
  </div>
 </div>
 <nav class="tabs">
- <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">◈<br>Today</button>
- <button data-page="plan" onclick="showPage('plan',this)">⚔️<br>Plan</button>
- <button data-page="progress" onclick="showPage('progress',this)">▥<br>Progress</button>
- <button data-page="journal" onclick="showPage('journal',this)">✎<br>Journal</button>
- <button data-page="settings" onclick="showPage('settings',this)">⚙<br>System</button>
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">🏠<br>วันนี้</button>
+ <button data-page="plan" onclick="showPage('plan',this)">🏋️<br>แผนฝึก</button>
+ <button data-page="progress" onclick="showPage('progress',this)">📈<br>สถิติ</button>
+ <button data-page="journal" onclick="showPage('journal',this)">📝<br>บันทึก/เตือน</button>
+ <button data-page="settings" onclick="showPage('settings',this)">⚙️<br>ตั้งค่า</button>
 </nav>
 <div class="level-up-pop" id="levelPop"><div class="level-up-inner"><div class="star">🏆</div><div class="eyebrow">LEVEL UP!</div><h2 id="newLevelText">LEVEL 2</h2><p>ยอดเยี่ยม! ความสม่ำเสมอของมึงกำลังเพิ่มพลังให้ตัวเอง</p><button class="primary" onclick="closeLevelPop()">ไปต่อ!</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const KEY='levelup2027.v1';
-const tasks=[['movement','🏋️','ออกกำลังกาย / เคลื่อนไหว','เวท คาร์ดิโอ หรือเดินให้ถึงเป้า'],['nutrition','🥗','กินดีและดื่มน้ำ','โปรตีนพอ ผักผลไม้ และน้ำ'],['sleep','🌙','ดูแลการนอน','ตั้งเป้านอนให้ได้ 7–9 ชั่วโมง'],['english','🌐','ภาษาอังกฤษ 45 นาที','ฟัง พูด อ่าน หรือเขียน'],['learn','📚','เรียนรู้ 15 นาที','อ่านหนังสือหรือทักษะวิชาชีพ'],['journal','✍️','ทบทวนตัวเอง','เขียนไดอารี่และวางแผนพรุ่งนี้']];
+const tasks=[['movement','🏋️','ฝึกตามตารางวันนี้','กด “เริ่มเลย” เพื่อดูท่า เซต ครั้ง และวิดีโอ'],['nutrition','🥗','กินดีและดื่มน้ำ','มีโปรตีนทุกมื้อ เติมผักผลไม้ และจิบน้ำทั้งวัน'],['sleep','🌙','ดูแลการนอน','ตั้งเป้า 7–9 ชั่วโมง และลดหน้าจอก่อนนอน'],['english','🌐','ภาษาอังกฤษ 45 นาที','ฟัง 10 · พูดตาม 10 · อ่าน 15 · เขียน 10 นาที'],['learn','📚','เรียนรู้ 15–30 นาที','อ่าน 5–10 หน้า หรือฝึกทักษะสถาปัตย์'],['journal','✍️','ทบทวนตัวเอง 5–10 นาที','บันทึกความรู้สึก 1 เรื่องที่ทำได้ดีและ 1 เรื่องที่จะปรับ']];
 const goals=[['💪','Body','V-shape · strength'],['❤️','Health','Sleep · nutrition · quit smoking'],['🧠','Mind','Discipline · emotional balance'],['🌐','English','Build toward C1'],['🏛️','Architecture','Portfolio · BIM · license'],['💰','Finance','Emergency fund ฿75,000']];
 let data=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{checks:{},metrics:{},journals:{},settings:{},xpEvents:{}}}catch(e){return {checks:{},metrics:{},journals:{},settings:{},xpEvents:{}}}}
@@ -159,7 +208,26 @@ const weeklyPlan=[
  {day:'เสาร์',title:'Full Body + Skill',focus:'ฝึกทั้งตัวและทบทวนทักษะ',work:'ความหนักปานกลาง ไม่ฝืนจนหมดแรง',steps:['Goblet squat 3 × 10','Push-up 3 × 8–12','Row 3 × 10–12','Hip hinge / Romanian deadlift 2 × 12','เดินเร็ว 10–15 นาที','ทำ portfolio หรือฝึกโปรแกรมสถาปัตย์ 45–60 นาที']}
 ];
 function renderPlan(){let today=new Date().getDay();let order=[1,2,3,4,5,6,0];let nav=document.getElementById('weekNav');if(!nav)return;nav.innerHTML=order.map(i=>`<button class="${i===today?'active':''}" onclick="showPlanDay(${i},this)">${weeklyPlan[i].day}</button>`).join('');showPlanDay(today,nav.querySelector('.active'));}
-function showPlanDay(i,btn){document.querySelectorAll('#weekNav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');let p=weeklyPlan[i];document.getElementById('dayPlan').innerHTML=`<div class="plan-day"><div class="eyebrow">TODAY'S TRAINING · ${p.day}</div><h3>${p.title}</h3><div class="sub">${p.focus}</div><p class="note">${p.work}</p>${p.steps.map((x,j)=>`<div class="plan-item"><span>${j+1}.</span><div>${x}</div></div>`).join('')}<p class="note">ภารกิจวันนี้: ทำอย่างมีคุณภาพ ไม่ต้องรีบเพิ่มจำนวน หากทำครบตามฟอร์มให้ถือว่าผ่าน</p></div>`;}
+function demoForExercise(text){
+ let t=text.toLowerCase();
+ if(/push.?up|push up/.test(t)) return ['ดูวิดีโอสาธิต Push-up','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
+ if(/row|pull.?up|chin.?up/.test(t)) return ['ดูวิดีโอสาธิตท่าดึง/Row','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
+ if(/shoulder press|lateral raise|reverse fly|face pull/.test(t)) return ['ดูวิดีโอสาธิตไหล่','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/upper-body-exercise-technique'];
+ if(/biceps curl|triceps extension/.test(t)) return ['ดูวิดีโอสาธิตแขน','https://middlesexhealth.org/learning-center/life-stages-and-living-well/free-weights'];
+ if(/squat|lunge|romanian deadlift|rdl|glute bridge|hip hinge/.test(t)) return ['ดูวิดีโอสาธิตขา/สะโพก','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/lower-body-exercise-technique'];
+ if(/plank|dead bug|bird dog|side plank/.test(t)) return ['ดูวิดีโอสาธิตหน้าท้อง/Core','https://www.uclahealth.org/programs/sports-performance/resources/stay-home-resources/movement-series/core-and-abs-exercise-technique'];
+ return null;
+}
+function showPlanDay(i,btn){
+ document.querySelectorAll('#weekNav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ let p=weeklyPlan[i];
+ document.getElementById('dayPlan').innerHTML=`<div class="plan-day">
+ <div class="eyebrow">TODAY'S TRAINING · ${p.day}</div><h3>${p.title}</h3><div class="sub">${p.focus}</div><p class="note">${p.work}</p>
+ ${p.steps.map((x,j)=>{let d=demoForExercise(x);return `<div class="plan-item"><span>${j+1}.</span><div>${x}${d?`<br><a class="demo-link" href="${d[1]}" target="_blank" rel="noopener">▶ ${d[0]}</a>`:''}</div></div>`}).join('')}
+ <div class="demo-note">วิดีโอสาธิตเปิดจากแหล่งความรู้ด้านการฝึก เช่น UCLA Health และ Middlesex Health ให้ดูท่าช้า ๆ ก่อนเริ่มเซตจริง</div>
+ <p class="note">ภารกิจวันนี้: ทำอย่างมีคุณภาพ ไม่ต้องรีบเพิ่มจำนวน หากทำครบตามฟอร์มให้ถือว่าผ่าน</p></div>`;
+}
 
 function render(){
  let key=dateKey(),checks=data.checks[key]||{};let done=tasks.filter(t=>checks[t[0]]).length,p=Math.round(done/tasks.length*100);
@@ -177,6 +245,7 @@ function render(){
 function toggleTask(id,v){let k=dateKey();data.checks[k]=data.checks[k]||{};let was=!!data.checks[k][id];data.checks[k][id]=v;if(v&&!was)awardXP(k+':'+id,10);if(!v&&was){/* XP earned is retained to reward consistency, not penalize edits */}if(v&&tasks.every(t=>data.checks[k][t[0]]))awardXP(k+':daily-complete',25);persist();render();if(v)toast('+'+(was?0:10)+' XP · ภารกิจสำเร็จ!')}
 function completeAll(){let k=dateKey();data.checks[k]=data.checks[k]||{};tasks.forEach(t=>{if(!data.checks[k][t[0]])awardXP(k+':'+t[0],10);data.checks[k][t[0]]=true});awardXP(k+':daily-complete',25);persist();render();toast('ภารกิจครบแล้ว · รับ XP!')}
 function resetToday(){delete data.checks[dateKey()];persist();render();toast('รีเซ็ตเช็กอินวันนี้แล้ว')}
+function goToPlan(){let btn=document.querySelector('.tabs button[data-page="plan"]');showPage('plan',btn);}
 function showPage(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='progress')loadMetrics();if(id==='journal')loadJournal();if(id==='settings')loadSettings();if(id==='plan')renderPlan()}
 function saveMetrics(){data.metrics[dateKey()]={weight:val('weight'),waist:val('waist'),sleep:val('sleep'),pullups:val('pullups')};persist();document.getElementById('metricStatus').textContent='บันทึกแล้ว · '+dateKey();toast('บันทึกตัวเลขแล้ว')}
 function val(id){return document.getElementById(id).value}
