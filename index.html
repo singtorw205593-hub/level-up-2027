@@ -25,6 +25,9 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
 .quest-xp{font-size:10px;color:var(--accent);border:1px solid #3b5031;border-radius:99px;padding:4px 7px;white-space:nowrap}
 .level-up-pop{display:none;position:fixed;inset:0;background:#05080ddd;z-index:20;align-items:center;justify-content:center;padding:24px}.level-up-pop.show{display:flex}.level-up-inner{max-width:320px;width:100%;background:linear-gradient(145deg,#263749,#111923);border:1px solid #9bcf6c;border-radius:24px;text-align:center;padding:28px;box-shadow:0 20px 70px #0009}.level-up-inner .star{font-size:52px}.level-up-inner h2{font-size:26px;color:var(--accent);margin:8px 0}.level-up-inner p{color:#b8c4d3;font-size:13px}
 
+
+.plan-day{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.plan-day h3{margin:0 0 8px;font-size:15px}.plan-item{display:flex;gap:9px;padding:8px 0;border-top:1px solid #222c39;font-size:12px;line-height:1.5}.plan-item b{display:block;color:var(--text)}.plan-item small{color:var(--muted)}.plan-tag{font-size:10px;color:var(--accent);border:1px solid #3b5031;border-radius:99px;padding:3px 7px}.exercise-step{margin:5px 0;padding-left:4px}.week-nav{display:flex;gap:6px;overflow:auto;padding:2px 0 8px}.week-nav button{white-space:nowrap}.week-nav button.active{background:var(--accent);color:#11170c;border-color:var(--accent)}.reminder-row{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.reminder-row:last-child{border:0}.reminder-row b{font-size:12px}.reminder-row small{display:block;color:var(--muted);font-size:10px}
+
 </style>
 </head>
 <body>
@@ -59,6 +62,22 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
   <div class="section"><h2>Focus areas</h2><span>เป้าหมายปี 2027</span></div>
   <div class="goals" id="goalGrid"></div>
  </div>
+ <div id="plan" class="page">
+  <h1>Weekly training plan</h1><div class="sub">เปิดดูภารกิจของวันนี้ แล้วทำตามทีละขั้น</div>
+  <div class="section"><h2>เลือกวัน</h2><span>ตาราง 7 วัน วนซ้ำทุกสัปดาห์</span></div>
+  <div class="week-nav" id="weekNav"></div>
+  <div id="dayPlan"></div>
+  <div class="section"><h2>Daily growth routine</h2><span>ทำทุกวัน</span></div>
+  <div class="card">
+   <div class="plan-item"><span>🌐</span><div><b>English · 45 นาที</b><small>10 นาทีฟังคลิป/พอดแคสต์ · 10 นาที shadowing พูดตาม · 15 นาทีอ่านหรือเรียนคำศัพท์ในบริบท · 10 นาทีเขียนสรุป 5–8 ประโยค</small></div></div>
+   <div class="plan-item"><span>🏛️</span><div><b>Architecture / Career · 30 นาที</b><small>จันทร์/พุธ/ศุกร์: AutoCAD, SketchUp หรือ BIM · อังคาร/พฤหัส: อ่านวัสดุ/ระบบอาคาร/มาตรฐาน · เสาร์: ทำ portfolio 45–60 นาที · อาทิตย์: ทบทวนและวางแผน</small></div></div>
+   <div class="plan-item"><span>📖</span><div><b>อ่านและเรียนรู้ · 15 นาที</b><small>อ่านหนังสือหรือบทความคุณภาพ 5–10 หน้า จด 3 ประเด็นและ 1 สิ่งที่จะนำไปใช้</small></div></div>
+   <div class="plan-item"><span>🧘</span><div><b>จิตใจ · 5–10 นาที</b><small>หายใจช้า ๆ 2 นาที แล้วเขียนว่า วันนี้รู้สึกอะไร อะไรควบคุมได้ และพรุ่งนี้จะทำสิ่งใดให้ดีขึ้น</small></div></div>
+   <div class="plan-item"><span>💰</span><div><b>การเงิน · 5 นาที</b><small>บันทึกรายจ่ายทุกวัน และทบทวนงบ/เงินออมทุกวันอาทิตย์</small></div></div>
+   <div class="plan-item"><span>🌙</span><div><b>การนอน</b><small>ตั้งเป้านอน 7–9 ชั่วโมง ลดหน้าจอก่อนนอน 30 นาที และรักษาเวลาเข้านอนให้สม่ำเสมอ</small></div></div>
+  </div>
+  <p class="note">แผนออกกำลังกายเป็นแนวทางทั่วไป ปรับน้ำหนักให้ทำได้ด้วยท่าที่ถูกต้อง หยุดหากเจ็บแปลบ เวียนหัว หรือหายใจผิดปกติ และพักเมื่อร่างกายยังล้า</p>
+ </div>
  <div id="progress" class="page">
   <h1>Progress</h1><div class="sub">ดูความสม่ำเสมอของตัวเอง</div>
   <div class="section"><h2>Last 28 days</h2><span>ช่องสีเขียว = เช็กอินครบ</span></div><div class="card"><div class="history" id="history"></div></div>
@@ -80,15 +99,16 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
    <div class="field"><label>สิ่งที่อยากปรับปรุงพรุ่งนี้</label><textarea id="tomorrow" placeholder="พรุ่งนี้ฉันจะ..."></textarea></div>
    <button class="primary" onclick="saveJournal()">บันทึกไดอารี่</button>
   </div>
-  <div class="section"><h2>Reminder settings</h2><span>แจ้งเตือนเมื่อแอปเปิดอยู่</span></div>
+  <div class="section"><h2>Reminder settings</h2><span>ตั้งเวลาเตือนกิจกรรม</span></div>
   <div class="card">
-   <p class="note">ตั้งเวลาเตือนกิจกรรมได้ แอปจะเตือนด้วยเสียง/การแจ้งเตือนในขณะที่หน้าแอปเปิดอยู่ ทั้งนี้ iPhone ไม่รับประกันการปลุกตามเวลาจากเว็บแอปที่ปิดอยู่ ต้องติดตั้งและโฮสต์เป็น PWA พร้อมระบบ push เพิ่มเติม</p>
-   <div class="field"><label>เริ่มวัน</label><input type="time" id="morning" value="06:30"></div>
-   <div class="field"><label>ออกกำลังกาย</label><input type="time" id="workout" value="19:00"></div>
-   <div class="field"><label>ภาษาอังกฤษ</label><input type="time" id="english" value="20:30"></div>
-   <div class="field"><label>ไดอารี่ / เตรียมนอน</label><input type="time" id="journalTime" value="21:30"></div>
-   <div class="actions"><button class="primary" onclick="enableReminders()">เปิดเสียงเตือน</button><button onclick="testSound()">ทดสอบเสียง</button></div>
-   <p class="note" id="notifyStatus">ต้องกดอนุญาตการแจ้งเตือนใน Safari หากรองรับ</p>
+   <p class="note">เสียงและการแจ้งเตือนในหน้านี้ทำงานได้ขณะเว็บแอปเปิดอยู่และไม่ถูก iPhone พักการทำงานเท่านั้น ถ้าปิดแอปหรือหน้าจอล็อก iOS อาจหยุดตัวจับเวลา เว็บแอปชุดนี้ยังไม่มีระบบ Push จากเซิร์ฟเวอร์ จึงไม่สามารถรับประกันการเตือนเมื่อปิดแอปได้</p>
+   <div class="reminder-row"><div><b>🌅 เริ่มวัน + วางแผน</b><small>ดูตารางวันนี้และเลือก 3 งานสำคัญ</small></div><input type="time" id="morning" value="06:30"></div>
+   <div class="reminder-row"><div><b>🏋️ ออกกำลังกาย</b><small>เปิด Plan แล้วทำโปรแกรมตามวัน</small></div><input type="time" id="workout" value="19:00"></div>
+   <div class="reminder-row"><div><b>🌐 ภาษาอังกฤษ 45 นาที</b><small>ฟัง พูด อ่าน เขียน</small></div><input type="time" id="english" value="20:00"></div>
+   <div class="reminder-row"><div><b>🏛️ พัฒนาทักษะอาชีพ</b><small>ฝึกเครื่องมือหรือความรู้สถาปัตย์</small></div><input type="time" id="careerTime" value="20:50"></div>
+   <div class="reminder-row"><div><b>✍️ ไดอารี่ + เตรียมนอน</b><small>ทบทวนวันและปิดหน้าจอ</small></div><input type="time" id="journalTime" value="21:30"></div>
+   <div class="actions"><button class="primary" onclick="enableReminders()">อนุญาตและเริ่มเตือน</button><button onclick="testSound()">ทดสอบเสียง</button><button onclick="testNotification()">ทดสอบแจ้งเตือน</button></div>
+   <p class="note" id="notifyStatus">ยังไม่ได้เปิดระบบเตือนในหน้านี้</p>
   </div>
  </div>
  <div id="settings" class="page">
@@ -106,6 +126,7 @@ h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}.sub{colo
 </div>
 <nav class="tabs">
  <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">◈<br>Today</button>
+ <button data-page="plan" onclick="showPage('plan',this)">⚔️<br>Plan</button>
  <button data-page="progress" onclick="showPage('progress',this)">▥<br>Progress</button>
  <button data-page="journal" onclick="showPage('journal',this)">✎<br>Journal</button>
  <button data-page="settings" onclick="showPage('settings',this)">⚙<br>System</button>
@@ -127,6 +148,19 @@ function totalXP(){return Object.values(data.xpEvents||{}).reduce((a,b)=>a+b,0);
 function awardXP(key,amount){data.xpEvents=data.xpEvents||{};if(!data.xpEvents[key]){let old=levelFromXP(totalXP()).level;data.xpEvents[key]=amount;persist();let now=levelFromXP(totalXP()).level;if(now>old){document.getElementById('newLevelText').textContent='LEVEL '+now;document.getElementById('levelPop').classList.add('show');sound();} } }
 function closeLevelPop(){document.getElementById('levelPop').classList.remove('show');}
 function refreshLevel(){let xp=totalXP(),l=levelFromXP(xp);document.getElementById('rankName').textContent='LEVEL '+l.level+' · '+(l.level<5?'ROOKIE':l.level<10?'RISING HERO':l.level<20?'ELITE':'LEGEND');document.getElementById('levelBadge').textContent=l.level;document.getElementById('xpText').textContent=l.into+' / '+l.need+' XP';document.getElementById('xpBar').style.width=(l.into/l.need*100)+'%';document.getElementById('totalXp').textContent='TOTAL XP · '+xp;document.getElementById('nextLevel').textContent='อีก '+(l.need-l.into)+' XP เพื่อเลเวลถัดไป';}
+
+const weeklyPlan=[
+ {day:'อาทิตย์',title:'Recovery + วางแผน',focus:'พักฟื้นและเตรียมสัปดาห์ใหม่',work:'เดินสบาย 20–30 นาที · ยืดเหยียด 10 นาที · ไม่ต้องเวท',steps:['เดินช้า ๆ 20–30 นาที','ยืดสะโพก หน้าอก หลัง และต้นขา ท่าละ 30 วินาที 2 รอบ','ทบทวนรายจ่ายและวางแผนสัปดาห์ 15 นาที']},
+ {day:'จันทร์',title:'Upper Body A',focus:'อก · หลัง · ไหล่ · แขน',work:'วอร์ม 5–8 นาที',steps:['Push-up 3 เซต × 8–12 ครั้ง (ปรับเข่าหรือยกมือพิงโต๊ะได้)','Dumbbell row หรือ backpack row 3 × 10–12 ต่อข้าง','Shoulder press 3 × 8–12','Biceps curl 2 × 10–15','Triceps extension 2 × 10–15','พักระหว่างเซต 60–90 วินาที และคูลดาวน์ 5 นาที']},
+ {day:'อังคาร',title:'Cardio + Core',focus:'หัวใจ · หน้าท้อง · ความอึด',work:'คาร์ดิโอระดับที่ยังพูดเป็นประโยคได้',steps:['เดินเร็วหรือปั่นจักรยาน 25–35 นาที','Plank 3 × 20–40 วินาที','Dead bug 3 × 8–10 ต่อข้าง','Side plank 2 × 20–30 วินาทีต่อข้าง','ยืดเหยียด 5 นาที']},
+ {day:'พุธ',title:'Lower Body',focus:'ขา · ก้น · ความมั่นคง',work:'วอร์ม 5–8 นาที',steps:['Squat 3 × 10–15','Reverse lunge 3 × 8–10 ต่อข้าง','Romanian deadlift ด้วยดัมเบล/กระเป๋า 3 × 10–12','Glute bridge 3 × 12–15','Calf raise 3 × 15–20','พัก 60–90 วินาที และคูลดาวน์ 5 นาที']},
+ {day:'พฤหัสบดี',title:'Active Recovery',focus:'ฟื้นตัวและแก้ตึง',work:'ไม่ฝึกหนัก',steps:['เดินสบาย 20–30 นาที','Mobility ไหล่และสะโพก 10 นาที','ฝึกหายใจช้า ๆ 5 นาที','ถ้าปวดกล้ามเนื้อหนักให้พักเพิ่ม']},
+ {day:'ศุกร์',title:'Upper Body B + Core',focus:'หลัง · อก · ไหล่ · แกนกลาง',work:'วอร์ม 5–8 นาที',steps:['Pull-up หรือ assisted/inverted row 3 เซต ทำเท่าที่ฟอร์มสวย','Incline push-up หรือ dumbbell floor press 3 × 8–12','Lateral raise 3 × 12–15','Face pull ด้วยยางยืด หรือ reverse fly 2 × 12–15','Bird dog 3 × 8 ต่อข้าง','คูลดาวน์ 5 นาที']},
+ {day:'เสาร์',title:'Full Body + Skill',focus:'ฝึกทั้งตัวและทบทวนทักษะ',work:'ความหนักปานกลาง ไม่ฝืนจนหมดแรง',steps:['Goblet squat 3 × 10','Push-up 3 × 8–12','Row 3 × 10–12','Hip hinge / Romanian deadlift 2 × 12','เดินเร็ว 10–15 นาที','ทำ portfolio หรือฝึกโปรแกรมสถาปัตย์ 45–60 นาที']}
+];
+function renderPlan(){let today=new Date().getDay();let order=[1,2,3,4,5,6,0];let nav=document.getElementById('weekNav');if(!nav)return;nav.innerHTML=order.map(i=>`<button class="${i===today?'active':''}" onclick="showPlanDay(${i},this)">${weeklyPlan[i].day}</button>`).join('');showPlanDay(today,nav.querySelector('.active'));}
+function showPlanDay(i,btn){document.querySelectorAll('#weekNav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');let p=weeklyPlan[i];document.getElementById('dayPlan').innerHTML=`<div class="plan-day"><div class="eyebrow">TODAY'S TRAINING · ${p.day}</div><h3>${p.title}</h3><div class="sub">${p.focus}</div><p class="note">${p.work}</p>${p.steps.map((x,j)=>`<div class="plan-item"><span>${j+1}.</span><div>${x}</div></div>`).join('')}<p class="note">ภารกิจวันนี้: ทำอย่างมีคุณภาพ ไม่ต้องรีบเพิ่มจำนวน หากทำครบตามฟอร์มให้ถือว่าผ่าน</p></div>`;}
+
 function render(){
  let key=dateKey(),checks=data.checks[key]||{};let done=tasks.filter(t=>checks[t[0]]).length,p=Math.round(done/tasks.length*100);
  document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -143,22 +177,23 @@ function render(){
 function toggleTask(id,v){let k=dateKey();data.checks[k]=data.checks[k]||{};let was=!!data.checks[k][id];data.checks[k][id]=v;if(v&&!was)awardXP(k+':'+id,10);if(!v&&was){/* XP earned is retained to reward consistency, not penalize edits */}if(v&&tasks.every(t=>data.checks[k][t[0]]))awardXP(k+':daily-complete',25);persist();render();if(v)toast('+'+(was?0:10)+' XP · ภารกิจสำเร็จ!')}
 function completeAll(){let k=dateKey();data.checks[k]=data.checks[k]||{};tasks.forEach(t=>{if(!data.checks[k][t[0]])awardXP(k+':'+t[0],10);data.checks[k][t[0]]=true});awardXP(k+':daily-complete',25);persist();render();toast('ภารกิจครบแล้ว · รับ XP!')}
 function resetToday(){delete data.checks[dateKey()];persist();render();toast('รีเซ็ตเช็กอินวันนี้แล้ว')}
-function showPage(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='progress')loadMetrics();if(id==='journal')loadJournal();if(id==='settings')loadSettings()}
+function showPage(id,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='progress')loadMetrics();if(id==='journal')loadJournal();if(id==='settings')loadSettings();if(id==='plan')renderPlan()}
 function saveMetrics(){data.metrics[dateKey()]={weight:val('weight'),waist:val('waist'),sleep:val('sleep'),pullups:val('pullups')};persist();document.getElementById('metricStatus').textContent='บันทึกแล้ว · '+dateKey();toast('บันทึกตัวเลขแล้ว')}
 function val(id){return document.getElementById(id).value}
 function loadMetrics(){let m=data.metrics[dateKey()]||{};['weight','waist','sleep','pullups'].forEach(k=>document.getElementById(k).value=m[k]||'')}
 function saveJournal(){data.journals[dateKey()]={mood:val('mood'),win:val('win'),tomorrow:val('tomorrow')};persist();toast('บันทึกไดอารี่แล้ว')}
 function loadJournal(){let j=data.journals[dateKey()]||{};['mood','win','tomorrow'].forEach(k=>document.getElementById(k).value=j[k]||'')}
 function saveSettings(){data.settings={savingsGoal:val('savingsGoal'),savingsNow:val('savingsNow'),englishGoal:val('englishGoal'),trainingGoal:val('trainingGoal')};persist();toast('บันทึกเป้าหมายแล้ว')}
-function loadSettings(){let s=data.settings;['savingsGoal','savingsNow','englishGoal','trainingGoal'].forEach(k=>{if(s[k]!==undefined)document.getElementById(k).value=s[k]})}
+function loadSettings(){let s=data.settings;['savingsGoal','savingsNow','englishGoal','trainingGoal'].forEach(k=>{if(s[k]!==undefined)document.getElementById(k).value=s[k]});let r=s.reminderTimes||{};['morning','workout','english','careerTime','journalTime'].forEach(k=>{if(r[k]&&document.getElementById(k))document.getElementById(k).value=r[k]})}
 function sound(){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.22)}catch(e){}}
 function testSound(){sound();toast('ทดสอบเสียงแล้ว')}
 let reminderTimer=null;
-async function enableReminders(){if('Notification'in window){let p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent='สิทธิ์แจ้งเตือน: '+p+(p==='granted'?' · เปิดหน้าแอปไว้เพื่อรับการเตือนตามเวลา':'');}else document.getElementById('notifyStatus').textContent='เบราว์เซอร์นี้ไม่รองรับ Notifications';schedule();sound();toast('เปิดการเตือนในขณะที่แอปทำงานแล้ว')}
-function schedule(){if(reminderTimer)clearInterval(reminderTimer);let times=[['morning','เริ่มวันใหม่'],['workout','ถึงเวลาออกกำลังกาย'],['english','ฝึกภาษาอังกฤษ 45 นาที'],['journalTime','เขียนไดอารี่และเตรียมนอน']];let sent={};reminderTimer=setInterval(()=>{let now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');times.forEach(([id,msg])=>{if(val(id)===hm&&now.getSeconds()<3&&!sent[id+dateKey()]){sent[id+dateKey()]=1;sound();if('Notification'in window&&Notification.permission==='granted')new Notification('LEVEL UP 2027',{body:msg});else toast(msg)}})},1000)}
+async function enableReminders(){let status='';if('Notification'in window){let p=await Notification.requestPermission();status='สิทธิ์แจ้งเตือน: '+p;}else status='เบราว์เซอร์นี้ไม่รองรับ Notifications';data.settings.reminderTimes={morning:val('morning'),workout:val('workout'),english:val('english'),careerTime:val('careerTime'),journalTime:val('journalTime')};persist();schedule();sound();document.getElementById('notifyStatus').textContent=status+' · ตั้งเวลาแล้ว แต่ต้องเปิดแอปค้างไว้เพื่อให้ตัวจับเวลาทำงาน';toast('บันทึกเวลาเตือนแล้ว')}
+function testNotification(){if(!('Notification'in window)){toast('เบราว์เซอร์ไม่รองรับแจ้งเตือน');return;}if(Notification.permission==='granted'){new Notification('LEVEL UP 2027',{body:'ทดสอบการแจ้งเตือนสำเร็จ'});sound();}else{document.getElementById('notifyStatus').textContent='กด “อนุญาตและเริ่มเตือน” เพื่อขอสิทธิ์ก่อน';toast('ยังไม่ได้รับอนุญาตแจ้งเตือน')}}
+function schedule(){if(reminderTimer)clearInterval(reminderTimer);let times=[['morning','เริ่มวันใหม่: เปิดตาราง Plan และเลือก 3 งานสำคัญ'],['workout','ถึงเวลาออกกำลังกาย: เปิด Plan แล้วทำโปรแกรมวันนี้'],['english','ฝึกภาษาอังกฤษ 45 นาที'],['careerTime','ฝึกทักษะอาชีพ/สถาปัตยกรรม 30 นาที'],['journalTime','เขียนไดอารี่และเตรียมนอน']];let sent={};reminderTimer=setInterval(()=>{let now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');times.forEach(([id,msg])=>{if(document.getElementById(id)&&val(id)===hm&&now.getSeconds()<3&&!sent[id+dateKey()]){sent[id+dateKey()]=1;sound();if('Notification'in window&&Notification.permission==='granted')new Notification('LEVEL UP 2027',{body:msg});else toast(msg)}})},1000)}
 function exportData(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='level-up-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('ลบข้อมูลเช็กอินและบันทึกทั้งหมดใช่ไหม?')){localStorage.removeItem(KEY);data=load();render();toast('ล้างข้อมูลแล้ว')}}
-render();loadSettings();
+render();loadSettings();if(data.settings.reminderTimes && 'Notification' in window && Notification.permission==='granted'){schedule();}
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
