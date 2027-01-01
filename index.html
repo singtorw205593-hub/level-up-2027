@@ -65,11 +65,85 @@ button.primary{font-size:14px}
 .learning-grid{display:grid;gap:11px}.course{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.course h3{font-size:15px;margin:0 0 4px}.course p{font-size:12px;color:var(--muted);margin:0 0 10px}.course button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-top:7px}.video-wrap{display:none;margin-top:12px;overflow:hidden;border-radius:12px;background:#000;aspect-ratio:16/9}.video-wrap.show{display:block}.video-wrap iframe{width:100%;height:100%;border:0}.course-tag{font-size:10px;color:var(--accent);margin-bottom:6px;display:block}.learn-tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.learn-tabs button{white-space:nowrap}.learn-tabs button.active{background:var(--accent);color:#11170c;border-color:var(--accent)}
 
 .exercise-modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;align-items:center;justify-content:center;padding:18px}.exercise-modal.show{display:flex}.exercise-modal-card{width:100%;max-width:560px;background:#121722;border:1px solid #40516a;border-radius:18px;padding:14px}.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.exercise-modal .video-wrap{display:block}
+
+/* V9 FUTURE INTERFACE — neon command-center redesign */
+:root{
+ --bg:#070a12;--panel:rgba(15,22,37,.88);--panel2:#121d31;--line:rgba(110,145,190,.22);
+ --muted:#8fa2bd;--text:#edf5ff;--accent:#65f5d0;--blue:#7ea7ff;
+ --violet:#b58cff;--cyan:#62dfff;
+}
+html{background:#070a12}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(53,105,180,.20),transparent 34%),
+  radial-gradient(ellipse at 100% 28%,rgba(104,65,180,.14),transparent 35%),
+  linear-gradient(rgba(79,120,170,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(79,120,170,.035) 1px,transparent 1px),#070a12;
+ background-size:auto,auto,32px 32px,32px 32px,auto;
+ color:var(--text);
+}
+.app{max-width:700px;padding-top:22px}
+.top{padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:rgba(10,16,28,.72);backdrop-filter:blur(16px);box-shadow:0 10px 35px #0004}
+.brand{color:var(--accent);font-size:10px;letter-spacing:2.4px}
+.brand:before{content:"◈ ";color:var(--cyan)}
+.year{border-color:rgba(101,245,208,.28);background:rgba(101,245,208,.06);color:#b9ffe9}
+h1{font-size:clamp(27px,6vw,36px);letter-spacing:-1.1px;font-weight:850}
+h1 span{background:linear-gradient(90deg,#65f5d0,#7ea7ff 55%,#c39aff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.sub{color:#91a5c0}
+.hero,.level-card,.card,.stat,.goal,.task,.plan-day,.course{
+ background:linear-gradient(145deg,rgba(20,31,51,.94),rgba(10,16,29,.96));
+ border:1px solid rgba(117,157,207,.20);
+ box-shadow:0 12px 35px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.hero{position:relative;overflow:hidden;border-radius:22px}
+.hero:after{content:"";position:absolute;width:180px;height:180px;right:-85px;top:-95px;border-radius:50%;border:1px solid rgba(101,245,208,.22);box-shadow:0 0 0 18px rgba(101,245,208,.025),0 0 0 38px rgba(101,245,208,.02);pointer-events:none}
+.big{font-size:43px;letter-spacing:-1.5px}
+.ring{background:conic-gradient(var(--accent) var(--p),#26364e 0);box-shadow:0 0 24px rgba(101,245,208,.12)}
+.ring:before{background:#111c2e}
+.bar,.xpbar{background:#25334a}
+.bar span,.xpbar span{background:linear-gradient(90deg,#65f5d0,#7ea7ff);box-shadow:0 0 12px rgba(101,245,208,.45)}
+.section{margin-top:27px}
+.section h2{font-size:16px;letter-spacing:.1px}
+.section h2:before{content:"";display:inline-block;width:5px;height:17px;border-radius:5px;background:linear-gradient(var(--accent),var(--blue));margin-right:9px;vertical-align:-3px;box-shadow:0 0 10px #65f5d066}
+.stat strong,.reward strong{color:var(--accent)}
+.task,.goal{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.task:active,.goal:active{transform:scale(.985)}
+.task.done{border-color:rgba(101,245,208,.18)}
+button{
+ border:1px solid rgba(126,167,255,.25);
+ background:linear-gradient(145deg,#1b2941,#121c2e);
+ color:#eaf4ff;border-radius:12px;box-shadow:0 4px 14px #0003;
+ transition:transform .15s ease,border-color .15s ease,filter .15s ease;
+}
+button:hover{border-color:rgba(101,245,208,.55);filter:brightness(1.08)}
+button.primary{background:linear-gradient(110deg,#65f5d0,#8de8ff);border:0;color:#06131a;font-weight:850;box-shadow:0 5px 20px rgba(101,245,208,.2)}
+.quick-start{background:linear-gradient(110deg,rgba(27,53,74,.95),rgba(28,25,57,.92));border:1px solid rgba(101,245,208,.28);box-shadow:0 12px 32px #0004}
+.quick-start .qicon{filter:drop-shadow(0 0 8px #65f5d055)}
+.tabs{background:rgba(7,11,20,.88);border-top:1px solid rgba(101,245,208,.17);backdrop-filter:blur(22px);box-shadow:0 -10px 30px #0005}
+.tabs button{color:#7f91aa;font-weight:700}
+.tabs button.active{color:var(--accent);background:linear-gradient(180deg,rgba(101,245,208,.13),rgba(101,245,208,.035));border:1px solid rgba(101,245,208,.16);box-shadow:0 0 18px rgba(101,245,208,.08)}
+.plan-day,.course{border-radius:18px}
+.plan-item{border-color:rgba(122,153,194,.12)}
+.demo-link{background:rgba(101,245,208,.07);border-color:rgba(101,245,208,.24);color:var(--accent)}
+.pill,.plan-tag,.quest-xp{border-color:rgba(101,245,208,.24);background:rgba(101,245,208,.05);color:var(--accent)}
+input[type=number],input[type=time],textarea{background:#09111f;border-color:#2a3c58}
+input:focus,textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.course-tag{color:var(--cyan);letter-spacing:.7px}
+.video-wrap{border:1px solid rgba(101,245,208,.22);box-shadow:0 0 22px rgba(0,0,0,.35)}
+.history .day.hit{background:linear-gradient(135deg,#36a98f,#5484d8)}
+.toast{background:#12253a;border-color:rgba(101,245,208,.4);box-shadow:0 10px 35px #0008}
+.level-up-inner{background:linear-gradient(145deg,#1a3450,#17152e);border-color:var(--accent)}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.goals{gap:12px}.stats{gap:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .hero,.level-card{animation:rise-in .55s ease both}
+ @keyframes rise-in{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
- <div class="top"><div class="brand">LEVEL UP / PERSONAL OS</div><div class="year">2027 · 365 DAYS</div></div>
+ <div class="top"><div class="brand">LEVEL UP / PERSONAL OS</div><div class="year">● SYSTEM ONLINE · 2027</div></div>
  <div id="dashboard" class="page active">
   <h1>วันนี้มึงจะเก่งขึ้นอีกนิด<br><span style="color:var(--accent)">เริ่มจากภารกิจแรก</span></h1>
   <div class="sub" id="todayLabel"></div>
